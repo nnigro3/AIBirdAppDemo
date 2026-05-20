@@ -1,0 +1,9 @@
+requests 
+torch 
+torchvision 
+transformers 
+qdrant-client 
+pillow 
+numpy 
+tqdm
+wikipedia
