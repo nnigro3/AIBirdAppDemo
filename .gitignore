@@ -1,0 +1,4 @@
+.venv/
+.env
+gaurds/__pycache__/
+*.pyc
