@@ -12,6 +12,25 @@ from anthropic import Anthropic
 from PIL import Image
 import requests
 
+"""
+For the second example we use a Function Call to get claude to format it's output in a way that makes it easier for 
+us to create the wikipedia links
+
+The schema for the function is defined as IDENTIFICATION_TOOL
+
+and this is refrenced by claude when running our prompt
+
+response = claude.messages.create(
+        model="claude-sonnet-4-6",
+        max_tokens=1024,
+        tools=[IDENTIFICATION_TOOL],
+        tool_choice={"type": "any"},
+        messages=[{"role": "user", "content": content}]
+    )
+
+
+"""
+
 app = Flask(__name__)
 
 # ── Model + client initialization ─────────────────────────────────────────────
@@ -44,6 +63,12 @@ cache_lock = threading.Lock()
 # This replaces the 12-pattern regex in extract_top_match_name.
 # Claude fills in this schema directly — the result is always structured,
 # always typed, and never needs parsing.
+
+"""
+ This is the core of function schemas. Instead of prompting Claude to format its answer in a specific way and then 
+ parsing that format, you declare exactly what fields you want, their types, allowed enum values, and which are required.
+ Claude treats this as a contract and fills it in reliably.
+"""
 
 IDENTIFICATION_TOOL = {
     "name": "submit_bird_identification",
