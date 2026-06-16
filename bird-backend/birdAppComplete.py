@@ -1,16 +1,14 @@
 """
-Bird Identifier — LangChain 1.3.1 + LangGraph + Small Models + Context Windows
+The following is an example using a basic RAG pipeline to find a bird based on an image or text description.
 
-Context Window management added:
-  1. Token counting     — count tokens at every stage using tiktoken
-  2. Context budget     — configurable per-request token budget
-  3. Description compression — truncate candidate descriptions to fit budget
-  4. Sliding window     — keep only last N tool results in agent history
-  5. Cost logging       — log token breakdown and estimated cost per request
+The application uses Flask to host a webserver and will run the pipeline for any get requests to /identify
 
-Small Model patterns:
-  1. Two-stage retrieval: MiniLM broad → CLIP re-rank
-  2. Model routing: Haiku for tool calls, Sonnet for reasoning/extraction
+The endpoint expects an image, text description or both
+This input will be coverted into CLIP embeddings and they will query against our data set in Qdrant
+The top 5 canidates from Qdrant will be added to our context and injected into our claude prompt
+
+Results from Claude will be used to generate our response of the most likely match and wikipedia links to the top match
+and all 5 canidates from Qdrant
 """
 
 import base64

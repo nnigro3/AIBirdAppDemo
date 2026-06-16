@@ -1,3 +1,9 @@
+# Quick Run
+docker run -p 6333:6333 qdrant/qdrant
+python birAppComplete.py
+cd bird-frontend
+npm run dev
+
 # birdAppDemo
 
 A collection of examples referenced in the **JG AI Practitioner Study Guide**. Each example demonstrates a core AI concept with working code, explanations, and real-world use cases.

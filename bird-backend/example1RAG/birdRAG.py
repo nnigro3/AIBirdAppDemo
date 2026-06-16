@@ -14,11 +14,11 @@ The following is an example using a basic RAG pipeline to find a bird based on a
 
 The application uses Flask to host a webserver and will run the pipeline for any get requests to /identify
 
-The endpoint expects an Image, test description or both
+The endpoint expects an image, text description or both
 This input will be coverted into CLIP embeddings and they will query against our data set in Qdrant
 The top 5 canidates from Qdrant will be added to our context and injected into our claude prompt
 
-Results from claude will be used to generate our response of the most likely match and wikipedia links to the top match
+Results from Claude will be used to generate our response of the most likely match and wikipedia links to the top match
 and all 5 canidates from Qdrant
 
 """
