@@ -2,3 +2,4 @@
 .env
 gaurds/__pycache__/
 *.pyc
+ bird-backend/setup/birds_with_embeddings.json
